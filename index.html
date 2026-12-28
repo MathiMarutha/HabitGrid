@@ -6,14 +6,16 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="HabitGrid" />
-  <meta name="theme-color" content="#0D0D0F" />
+  <meta name="theme-color" content="#0A0A0C" />
   <title>HabitGrid</title>
   <style>
     :root {
-      --bg: #0D0D0F;
-      --card: #1C1C1E;
-      --text: #FFFFFF;
+      --bg: #0A0A0C;
+      --card: #161618;
+      --card-border: rgba(255, 255, 255, 0.06);
+      --text: #F5F5F7;
       --muted: #8E8E93;
+      --surface: #242426;
       --border: #2C2C2E;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -22,104 +24,287 @@
       padding: 0;
       background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      padding-bottom: 40px;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      padding-bottom: 50px;
     }
-    header {
+
+    /* Sticky Top Bar */
+    .top-bar {
       position: sticky;
       top: 0;
-      background: rgba(13, 13, 15, 0.92);
-      backdrop-filter: blur(12px);
+      background: rgba(10, 10, 12, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--card-border);
+      z-index: 20;
+    }
+    header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 18px 20px 14px;
-      border-bottom: 1px solid var(--border);
-      z-index: 10;
+      padding: 16px 18px 8px;
+      max-width: 600px;
+      margin: 0 auto;
     }
-    header h1 { margin: 0; font-size: 26px; font-weight: 700; }
-    .add-btn {
-      background: #2C2C2E;
-      color: #fff;
-      border: none;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      font-size: 22px;
-      line-height: 1;
+    header h1 { margin: 0; font-size: 25px; font-weight: 700; letter-spacing: -0.4px; }
+    .header-actions { display: flex; gap: 8px; align-items: center; }
+    .icon-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--card-border);
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
     }
-    main { padding: 16px; display: flex; flex-direction: column; gap: 16px; max-width: 600px; margin: 0 auto; }
-    .card {
+    .add-btn {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      font-size: 21px;
+      line-height: 1;
+      background: #FFFFFF;
+      color: #0A0A0C;
+    }
+
+    /* Today Progress Strip */
+    .progress-wrap {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 4px 18px 10px;
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .progress-meta b { color: var(--text); font-weight: 600; }
+    .progress-track {
+      height: 6px;
+      background: #242426;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #30D158, #64D2FF);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Category Filter Pills */
+    .cat-bar {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 2px 18px 12px;
+      max-width: 600px;
+      margin: 0 auto;
+      scrollbar-width: none;
+    }
+    .cat-bar::-webkit-scrollbar { display: none; }
+    .cat-pill {
+      flex-shrink: 0;
       background: var(--card);
-      border-radius: 18px;
-      padding: 16px;
+      color: var(--muted);
+      border: 1px solid var(--card-border);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .cat-pill.active {
+      background: #FFFFFF;
+      color: #0A0A0C;
+      border-color: #FFFFFF;
+    }
+
+    /* Cards */
+    main {
+      padding: 14px 16px;
       display: flex;
       flex-direction: column;
       gap: 14px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
     }
     .card-header { display: flex; align-items: center; gap: 12px; }
     .icon-box {
-      width: 40px; height: 40px; border-radius: 10px;
+      width: 42px; height: 42px; border-radius: 12px;
       display: flex; align-items: center; justify-content: center;
       font-size: 20px; flex-shrink: 0;
     }
-    .habit-info { flex: 1; }
-    .habit-name { font-size: 16px; font-weight: 600; margin: 0; }
-    .habit-streak { font-size: 12px; color: var(--muted); margin: 2px 0 0; }
-    .check-btn {
-      width: 34px; height: 34px; border-radius: 9px; border: none;
-      font-size: 18px; font-weight: bold; color: #fff; cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-      transition: transform 0.15s ease;
+    .habit-info { flex: 1; min-width: 0; }
+    .habit-name { font-size: 16px; font-weight: 600; margin: 0; letter-spacing: -0.2px; }
+    .habit-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
     }
-    .check-btn:active { transform: scale(0.9); }
-    .grid-wrap { overflow-x: auto; padding-bottom: 4px; }
+    .meta-chip {
+      font-size: 11px;
+      color: var(--muted);
+      background: rgba(255,255,255,0.05);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .meta-chip.cat { color: #D1D1D6; }
+    .check-btn {
+      width: 36px; height: 36px; border-radius: 11px; border: none;
+      font-size: 18px; font-weight: 700; color: #fff; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+      flex-shrink: 0;
+    }
+    .check-btn:active { transform: scale(0.86); }
+
+    /* Grid View with Month Labels */
+    .grid-wrap { overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+    .grid-wrap::-webkit-scrollbar { display: none; }
+    .month-row {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 14px;
+      gap: 4px;
+      margin-bottom: 5px;
+      width: max-content;
+    }
+    .month-lbl {
+      font-size: 10px;
+      color: var(--muted);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: visible;
+    }
     .grid {
       display: grid;
-      grid-template-rows: repeat(5, 13px);
+      grid-template-rows: repeat(5, 14px);
       grid-auto-flow: column;
-      grid-auto-columns: 13px;
+      grid-auto-columns: 14px;
       gap: 4px;
       width: max-content;
     }
     .tile {
-      width: 13px; height: 13px; border-radius: 3px; cursor: pointer;
-      transition: transform 0.1s ease;
+      width: 14px; height: 14px; border-radius: 4px; cursor: pointer;
+      transition: transform 0.12s ease;
     }
-    .tile:active { transform: scale(0.85); }
-    .del-btn {
-      background: transparent; border: none; color: #555; font-size: 12px;
-      align-self: flex-end; cursor: pointer; padding: 0;
-    }
-    .empty { text-align: center; color: var(--muted); padding: 80px 20px; }
+    .tile.today { outline: 1.5px solid rgba(255,255,255,0.85); outline-offset: -1px; }
+    .tile:active { transform: scale(0.82); }
 
-    /* Modal */
+    /* Calendar View */
+    .cal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .cal-title { font-size: 13px; font-weight: 600; color: var(--text); }
+    .cal-nav button {
+      background: var(--surface);
+      color: var(--text);
+      border: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+      margin-left: 4px;
+    }
+    .cal-weekdays, .cal-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      text-align: center;
+    }
+    .cal-weekdays div {
+      font-size: 10px;
+      color: var(--muted);
+      font-weight: 600;
+      padding-bottom: 2px;
+    }
+    .cal-day {
+      aspect-ratio: 1;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      color: #D1D1D6;
+      background: rgba(255,255,255,0.04);
+      transition: transform 0.12s ease;
+    }
+    .cal-day.empty { background: transparent; cursor: default; }
+    .cal-day.future { opacity: 0.28; cursor: default; }
+    .cal-day.today { outline: 1.5px solid rgba(255,255,255,0.9); outline-offset: -1px; }
+    .cal-day:not(.empty):not(.future):active { transform: scale(0.88); }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--muted);
+      border-top: 1px solid rgba(255,255,255,0.04);
+      padding-top: 8px;
+    }
+    .del-btn {
+      background: transparent; border: none; color: #636366; font-size: 11.5px;
+      cursor: pointer; padding: 2px 4px;
+    }
+    .empty { text-align: center; color: var(--muted); padding: 70px 20px; line-height: 1.6; }
+
+    /* Bottom Sheet Modals */
     .modal-backdrop {
-      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7);
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.72);
       align-items: flex-end; justify-content: center; z-index: 50;
+      backdrop-filter: blur(4px);
     }
     .modal-backdrop.open { display: flex; }
     .modal {
-      background: var(--card); width: 100%; max-width: 500px;
-      border-radius: 22px 22px 0 0; padding: 20px 20px 36px;
-      display: flex; flex-direction: column; gap: 16px;
+      background: #1C1C1E; width: 100%; max-width: 500px;
+      border-radius: 24px 24px 0 0; padding: 20px 20px 36px;
+      display: flex; flex-direction: column; gap: 15px;
+      border-top: 1px solid var(--card-border);
     }
     .modal-top { display: flex; justify-content: space-between; align-items: center; }
-    .modal-top h2 { margin: 0; font-size: 18px; }
+    .modal-top h2 { margin: 0; font-size: 17px; }
     .modal-actions button {
-      background: none; border: none; font-size: 16px; cursor: pointer; padding: 4px 8px;
+      background: none; border: none; font-size: 15px; cursor: pointer; padding: 4px 8px;
     }
     .cancel-btn { color: var(--muted); }
     .save-btn { color: #30D158; font-weight: 600; }
     input[type="text"] {
       width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border);
-      background: #2C2C2E; color: #fff; font-size: 16px; outline: none;
+      background: #2C2C2E; color: #fff; font-size: 15.5px; outline: none;
     }
-    .picker-label { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
-    .picker-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .picker-label { font-size: 12px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+    .picker-row { display: flex; flex-wrap: wrap; gap: 8px; }
     .icon-opt {
-      width: 42px; height: 42px; border-radius: 10px; background: #2C2C2E;
+      width: 42px; height: 42px; border-radius: 11px; background: #2C2C2E;
       display: flex; align-items: center; justify-content: center;
       font-size: 20px; cursor: pointer; border: 2px solid transparent;
     }
@@ -129,24 +314,63 @@
       border: 2.5px solid transparent;
     }
     .color-opt.selected { border-color: #fff; transform: scale(1.1); }
+    .cat-opt {
+      padding: 6px 13px; border-radius: 999px; background: #2C2C2E;
+      color: #D1D1D6; font-size: 12.5px; font-weight: 600; cursor: pointer;
+      border: 1.5px solid transparent;
+    }
+    .cat-opt.selected { background: #fff; color: #0A0A0C; border-color: #fff; }
+    .sheet-btn {
+      width: 100%; padding: 13px; border-radius: 13px; border: none;
+      font-size: 15px; font-weight: 600; cursor: pointer;
+      background: var(--surface); color: var(--text);
+    }
+    .sheet-btn.danger { background: rgba(255,69,58,0.16); color: #FF453A; }
+    .toast {
+      position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%);
+      background: #2C2C2E; color: #fff; padding: 9px 16px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; z-index: 90;
+      opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .toast.show { opacity: 1; }
   </style>
 </head>
 <body>
-  <header>
-    <h1>HabitGrid</h1>
-    <button class="add-btn" onclick="openModal()" aria-label="Add Habit">+</button>
-  </header>
+  <div class="top-bar">
+    <header>
+      <h1>HabitGrid</h1>
+      <div class="header-actions">
+        <button class="icon-btn" id="view-toggle" onclick="toggleViewMode()">📅 Cal</button>
+        <button class="icon-btn" onclick="openBackupModal()" title="Backup">⇅</button>
+        <button class="icon-btn add-btn" onclick="openModal()" aria-label="Add Habit">+</button>
+      </div>
+    </header>
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="today-date-lbl">Today</span>
+        <span id="today-count-lbl"><b>0/0</b> done</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    </div>
+    <div class="cat-bar" id="category-bar"></div>
+  </div>
 
   <main id="habit-list"></main>
 
+  <!-- Add Habit Modal -->
   <div class="modal-backdrop" id="modal">
     <div class="modal">
       <div class="modal-top">
-        <div class="modal-actions"><button class="cancel-btn" onclick="closeModal()">Cancel</button></div>
+        <div class="modal-actions"><button class="cancel-btn" onclick="closeModal('modal')">Cancel</button></div>
         <h2>New Habit</h2>
         <div class="modal-actions"><button class="save-btn" onclick="addHabit()">Save</button></div>
       </div>
       <input type="text" id="habit-name" placeholder="e.g., Morning Run" maxlength="40" />
+      <div>
+        <div class="picker-label">Category</div>
+        <div class="picker-row" id="modal-cat-picker"></div>
+      </div>
       <div>
         <div class="picker-label">Icon</div>
         <div class="picker-row" id="icon-picker"></div>
@@ -158,14 +382,53 @@
     </div>
   </div>
 
+  <!-- Backup Modal -->
+  <div class="modal-backdrop" id="backup-modal">
+    <div class="modal">
+      <div class="modal-top">
+        <h2>Backup & Restore</h2>
+        <div class="modal-actions"><button class="cancel-btn" onclick="closeModal('backup-modal')">Close</button></div>
+      </div>
+      <p style="margin:0; font-size:13px; color:var(--muted); line-height:1.5;">
+        Data is saved privately in this device's browser. Export a backup file anytime to keep it safe or move to another device.
+      </p>
+      <button class="sheet-btn" onclick="exportData()">⬇ Export Backup (JSON)</button>
+      <button class="sheet-btn" onclick="document.getElementById('import-file').click()">⬆ Import Backup (JSON)</button>
+      <input type="file" id="import-file" accept=".json" style="display:none" onchange="importData(event)" />
+    </div>
+  </div>
+
+  <!-- Delete Confirm Modal -->
+  <div class="modal-backdrop" id="delete-modal">
+    <div class="modal">
+      <div class="modal-top">
+        <h2>Delete Habit?</h2>
+        <div class="modal-actions"><button class="cancel-btn" onclick="closeModal('delete-modal')">Cancel</button></div>
+      </div>
+      <p id="delete-text" style="margin:0; font-size:14px; color:var(--muted);"></p>
+      <button class="sheet-btn danger" onclick="confirmDelete()">Delete Permanently</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
   <script>
     const SAVE_KEY = "HabitGrid_PWA_V1";
+    const CATEGORIES = ["Health", "Fitness", "Learning", "Mind", "Personal"];
     const ICONS = ["🔥", "🏃", "📖", "💧", "🏋️", "😴", "🧠", "❤️"];
     const COLORS = ["#30D158", "#0A84FF", "#FF453A", "#FF9F0A", "#BF5AF2", "#64D2FF", "#FFD60A"];
     const TOTAL_DAYS = 18 * 5; // 90 days grid
+    const WEEKDAYS = ["S", "M", "T", "W", "T", "F", "S"];
+    const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 
+    let activeCategory = "All";
+    let viewMode = "grid"; // "grid" or "calendar"
+    let calYear = new Date().getFullYear();
+    let calMonth = new Date().getMonth();
+    let selectedCategory = CATEGORIES[0];
     let selectedIcon = ICONS[0];
     let selectedColor = COLORS[0];
+    let pendingDeleteId = null;
     let habits = [];
 
     function dateKey(date) {
@@ -175,6 +438,13 @@
       return `${y}-${m}-${d}`;
     }
 
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
     function getPastDates() {
       const dates = [];
       const today = new Date();
@@ -182,7 +452,7 @@
       for (let i = TOTAL_DAYS - 1; i >= 0; i--) {
         const dt = new Date(today);
         dt.setDate(today.getDate() - i);
-        dates.push(dateKey(dt));
+        dates.push(dt);
       }
       return dates;
     }
@@ -200,15 +470,42 @@
       return streak;
     }
 
+    function getBestStreak(completed) {
+      if (!completed.length) return 0;
+      const sorted = [...new Set(completed)].sort();
+      let best = 1, curr = 1;
+      for (let i = 1; i < sorted.length; i++) {
+        const prev = new Date(sorted[i - 1] + "T00:00:00");
+        const next = new Date(sorted[i] + "T00:00:00");
+        const diff = Math.round((next - prev) / 86400000);
+        if (diff === 1) { curr++; best = Math.max(best, curr); }
+        else curr = 1;
+      }
+      return best;
+    }
+
+    function get30DayRate(completed) {
+      const set = new Set(completed);
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      let done = 0;
+      for (let i = 0; i < 30; i++) {
+        const dt = new Date(today);
+        dt.setDate(today.getDate() - i);
+        if (set.has(dateKey(dt))) done++;
+      }
+      return Math.round((done / 30) * 100);
+    }
+
     function loadHabits() {
       const raw = localStorage.getItem(SAVE_KEY);
       if (raw) {
-        habits = JSON.parse(raw);
+        habits = JSON.parse(raw).map(h => ({ ...h, category: h.category || "Personal" }));
       } else {
         habits = [
-          { id: Date.now() + 1, name: "Morning Run", icon: "🏃", color: "#30D158", completed: [dateKey(new Date())] },
-          { id: Date.now() + 2, name: "Read 20 Mins", icon: "📖", color: "#0A84FF", completed: [] },
-          { id: Date.now() + 3, name: "Drink Water", icon: "💧", color: "#64D2FF", completed: [] }
+          { id: Date.now() + 1, name: "Morning Run", category: "Fitness", icon: "🏃", color: "#30D158", completed: [dateKey(new Date())] },
+          { id: Date.now() + 2, name: "Read 20 Mins", category: "Learning", icon: "📖", color: "#0A84FF", completed: [] },
+          { id: Date.now() + 3, name: "Drink Water", category: "Health", icon: "💧", color: "#64D2FF", completed: [] }
         ];
         saveHabits();
       }
@@ -216,6 +513,51 @@
 
     function saveHabits() {
       localStorage.setItem(SAVE_KEY, JSON.stringify(habits));
+    }
+
+    function hexToRgba(hex, alpha) {
+      const r = parseInt(hex.slice(1, 3), 16);
+      const g = parseInt(hex.slice(3, 5), 16);
+      const b = parseInt(hex.slice(5, 7), 16);
+      return `rgba(${r},${g},${b},${alpha})`;
+    }
+
+    function toggleViewMode() {
+      viewMode = viewMode === "grid" ? "calendar" : "grid";
+      document.getElementById("view-toggle").textContent = viewMode === "grid" ? "📅 Cal" : "▦ Grid";
+      render();
+    }
+
+    function shiftMonth(delta) {
+      calMonth += delta;
+      if (calMonth < 0) { calMonth = 11; calYear--; }
+      if (calMonth > 11) { calMonth = 0; calYear++; }
+      render();
+    }
+
+    function setCategoryFilter(cat) {
+      activeCategory = cat;
+      renderCategoryBar();
+      render();
+    }
+
+    function renderCategoryBar() {
+      const bar = document.getElementById("category-bar");
+      bar.innerHTML = ["All", ...CATEGORIES].map(cat =>
+        `<button class="cat-pill ${cat === activeCategory ? 'active' : ''}" onclick="setCategoryFilter('${cat}')">${cat}</button>`
+      ).join("");
+    }
+
+    function updateProgress() {
+      const todayKey = dateKey(new Date());
+      const now = new Date();
+      document.getElementById("today-date-lbl").textContent =
+        now.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+      const total = habits.length;
+      const done = habits.filter(h => h.completed.includes(todayKey)).length;
+      document.getElementById("today-count-lbl").innerHTML = `<b>${done}/${total}</b> done today`;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById("progress-fill").style.width = `${pct}%`;
     }
 
     function toggleDate(habitId, key) {
@@ -228,93 +570,217 @@
       render();
     }
 
-    function deleteHabit(habitId) {
-      if (!confirm("Delete this habit?")) return;
-      habits = habits.filter(h => h.id !== habitId);
-      saveHabits();
-      render();
+    function buildGridHTML(h, todayKey) {
+      const dates = getPastDates();
+      const cols = Math.ceil(dates.length / 5);
+      let lastMonth = -1;
+      const monthCells = [];
+      for (let c = 0; c < cols; c++) {
+        const dt = dates[c * 5];
+        if (dt && dt.getMonth() !== lastMonth) {
+          lastMonth = dt.getMonth();
+          monthCells.push(`<div class="month-lbl">${MONTHS[lastMonth]}</div>`);
+        } else {
+          monthCells.push(`<div></div>`);
+        }
+      }
+      const tiles = dates.map(dt => {
+        const dk = dateKey(dt);
+        const done = h.completed.includes(dk);
+        const isToday = dk === todayKey;
+        const bg = done ? h.color : hexToRgba(h.color, 0.14);
+        const glow = done ? `box-shadow: 0 0 6px ${hexToRgba(h.color, 0.45)};` : "";
+        return `<div class="tile ${isToday ? 'today' : ''}" style="background:${bg};${glow}" title="${dk}" onclick="toggleDate(${h.id}, '${dk}')"></div>`;
+      }).join("");
+
+      return `
+        <div class="grid-wrap">
+          <div class="month-row">${monthCells.join("")}</div>
+          <div class="grid">${tiles}</div>
+        </div>
+      `;
     }
 
-    function hexToRgba(hex, alpha) {
-      const r = parseInt(hex.slice(1, 3), 16);
-      const g = parseInt(hex.slice(3, 5), 16);
-      const b = parseInt(hex.slice(5, 7), 16);
-      return `rgba(${r},${g},${b},${alpha})`;
+    function buildCalendarHTML(h, todayKey) {
+      const firstDay = new Date(calYear, calMonth, 1).getDay();
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      const cells = [];
+      for (let i = 0; i < firstDay; i++) {
+        cells.push(`<div class="cal-day empty"></div>`);
+      }
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dt = new Date(calYear, calMonth, d);
+        const dk = dateKey(dt);
+        const done = h.completed.includes(dk);
+        const isToday = dk === todayKey;
+        const isFuture = dt > today;
+        const bg = done ? h.color : "rgba(255,255,255,0.04)";
+        const color = done ? "#0A0A0C" : "#D1D1D6";
+        const glow = done ? `box-shadow: 0 0 8px ${hexToRgba(h.color, 0.4)};` : "";
+        const click = isFuture ? "" : `onclick="toggleDate(${h.id}, '${dk}')"`;
+        cells.push(`<div class="cal-day ${isToday ? 'today' : ''} ${isFuture ? 'future' : ''}" style="background:${bg};color:${color};${glow}" ${click}>${d}</div>`);
+      }
+
+      return `
+        <div>
+          <div class="cal-head">
+            <span class="cal-title">${MONTHS[calMonth]} ${calYear}</span>
+            <div class="cal-nav">
+              <button onclick="shiftMonth(-1)">‹</button>
+              <button onclick="shiftMonth(1)">›</button>
+            </div>
+          </div>
+          <div class="cal-weekdays">${WEEKDAYS.map(w => `<div>${w}</div>`).join("")}</div>
+          <div class="cal-days">${cells.join("")}</div>
+        </div>
+      `;
     }
 
     function render() {
+      updateProgress();
       const list = document.getElementById("habit-list");
-      if (habits.length === 0) {
-        list.innerHTML = `<div class="empty">No habits yet.<br>Tap <b>+</b> to create your first habit grid.</div>`;
+      const filtered = activeCategory === "All"
+        ? habits
+        : habits.filter(h => (h.category || "Personal") === activeCategory);
+
+      if (!filtered.length) {
+        list.innerHTML = `<div class="empty">No habits here yet.<br>Tap <b>+</b> to create your first habit.</div>`;
         return;
       }
-      const dates = getPastDates();
-      const todayKey = dateKey(new Date());
 
-      list.innerHTML = habits.map(h => {
+      const todayKey = dateKey(new Date());
+      list.innerHTML = filtered.map(h => {
         const doneToday = h.completed.includes(todayKey);
         const streak = getStreak(h.completed);
-        const tiles = dates.map(dk => {
-          const done = h.completed.includes(dk);
-          const bg = done ? h.color : hexToRgba(h.color, 0.14);
-          return `<div class="tile" style="background:${bg}" title="${dk}" onclick="toggleDate(${h.id}, '${dk}')"></div>`;
-        }).join("");
+        const best = getBestStreak(h.completed);
+        const rate = get30DayRate(h.completed);
+        const bodyHTML = viewMode === "grid"
+          ? buildGridHTML(h, todayKey)
+          : buildCalendarHTML(h, todayKey);
+        const btnStyle = doneToday
+          ? `background:${h.color}; box-shadow: 0 0 12px ${hexToRgba(h.color, 0.55)}; color:#0A0A0C;`
+          : `background:#2C2C2E; color:#fff;`;
 
         return `
           <div class="card">
             <div class="card-header">
-              <div class="icon-box" style="background:${hexToRgba(h.color, 0.2)}">${h.icon}</div>
+              <div class="icon-box" style="background:${hexToRgba(h.color, 0.18)}">${h.icon}</div>
               <div class="habit-info">
                 <p class="habit-name">${h.name}</p>
-                <p class="habit-streak">${streak} day streak</p>
+                <div class="habit-meta">
+                  <span class="meta-chip">🔥 ${streak}d</span>
+                  <span class="meta-chip">Best ${best}d</span>
+                  <span class="meta-chip cat">${h.category || "Personal"}</span>
+                </div>
               </div>
-              <button class="check-btn" style="background:${doneToday ? h.color : '#2C2C2E'}" onclick="toggleDate(${h.id}, '${todayKey}')">
+              <button class="check-btn" style="${btnStyle}" onclick="toggleDate(${h.id}, '${todayKey}')">
                 ${doneToday ? "✓" : "+"}
               </button>
             </div>
-            <div class="grid-wrap">
-              <div class="grid">${tiles}</div>
+            ${bodyHTML}
+            <div class="card-footer">
+              <span>Last 30 days: <b style="color:var(--text)">${rate}%</b></span>
+              <button class="del-btn" onclick="askDelete(${h.id})">Delete</button>
             </div>
-            <button class="del-btn" onclick="deleteHabit(${h.id})">Delete</button>
           </div>
         `;
       }).join("");
     }
 
     function initPickers() {
-      const ip = document.getElementById("icon-picker");
-      ip.innerHTML = ICONS.map(ic =>
+      document.getElementById("modal-cat-picker").innerHTML = CATEGORIES.map(cat =>
+        `<div class="cat-opt ${cat === selectedCategory ? 'selected' : ''}" onclick="selectCategory('${cat}')">${cat}</div>`
+      ).join("");
+      document.getElementById("icon-picker").innerHTML = ICONS.map(ic =>
         `<div class="icon-opt ${ic === selectedIcon ? 'selected' : ''}" onclick="selectIcon('${ic}')">${ic}</div>`
       ).join("");
-      const cp = document.getElementById("color-picker");
-      cp.innerHTML = COLORS.map(c =>
+      document.getElementById("color-picker").innerHTML = COLORS.map(c =>
         `<div class="color-opt ${c === selectedColor ? 'selected' : ''}" style="background:${c}" onclick="selectColor('${c}')"></div>`
       ).join("");
     }
 
+    function selectCategory(cat) { selectedCategory = cat; initPickers(); }
     function selectIcon(ic) { selectedIcon = ic; initPickers(); }
     function selectColor(c) { selectedColor = c; initPickers(); }
 
     function openModal() {
       document.getElementById("habit-name").value = "";
+      selectedCategory = activeCategory === "All" ? CATEGORIES[0] : activeCategory;
       initPickers();
       document.getElementById("modal").classList.add("open");
     }
 
-    function closeModal() {
-      document.getElementById("modal").classList.remove("open");
+    function openBackupModal() {
+      document.getElementById("backup-modal").classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
     }
 
     function addHabit() {
       const name = document.getElementById("habit-name").value.trim();
       if (!name) return;
-      habits.push({ id: Date.now(), name, icon: selectedIcon, color: selectedColor, completed: [] });
+      habits.push({ id: Date.now(), name, category: selectedCategory, icon: selectedIcon, color: selectedColor, completed: [] });
       saveHabits();
-      closeModal();
+      closeModal("modal");
       render();
+      showToast("Habit added");
+    }
+
+    function askDelete(id) {
+      const h = habits.find(x => x.id === id);
+      if (!h) return;
+      pendingDeleteId = id;
+      document.getElementById("delete-text").textContent = `"${h.name}" and its history will be removed from this device.`;
+      document.getElementById("delete-modal").classList.add("open");
+    }
+
+    function confirmDelete() {
+      habits = habits.filter(h => h.id !== pendingDeleteId);
+      pendingDeleteId = null;
+      saveHabits();
+      closeModal("delete-modal");
+      render();
+      showToast("Habit deleted");
+    }
+
+    function exportData() {
+      const blob = new Blob([JSON.stringify(habits, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `habitgrid-backup-${dateKey(new Date())}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Backup downloaded");
+    }
+
+    function importData(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!Array.isArray(parsed)) throw new Error("Invalid format");
+          habits = parsed;
+          saveHabits();
+          closeModal("backup-modal");
+          render();
+          showToast("Backup restored");
+        } catch {
+          showToast("Invalid backup file");
+        }
+      };
+      reader.readAsText(file);
     }
 
     loadHabits();
+    renderCategoryBar();
     render();
   </script>
 </body>
