@@ -1,0 +1,17 @@
+name: HabitGrid
+options:
+  bundleIdPrefix: com.personal
+targets:
+  HabitGrid:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources: [HabitGrid]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.personal.habitgrid
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: true
+        INFOPLIST_KEY_UILaunchScreen_Generation: true
+        GENERATE_INFOPLIST_FILE: true
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
