@@ -26,7 +26,29 @@
       padding-bottom: 50px;
     }
 
-    /* Sticky Top Bar */
+    /* Login Screen */
+    .auth-screen {
+      min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 24px; text-align: center; gap: 18px;
+    }
+    .auth-logo {
+      width: 68px; height: 68px; border-radius: 20px;
+      background: linear-gradient(135deg, #30D158, #0A84FF);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 34px; box-shadow: 0 10px 30px rgba(48,209,88,0.28);
+    }
+    .auth-screen h1 { margin: 0; font-size: 30px; letter-spacing: -0.5px; }
+    .auth-screen p { margin: 0; color: var(--muted); max-width: 300px; font-size: 14px; line-height: 1.5; }
+    .google-btn {
+      background: #FFFFFF; color: #0A0A0C; border: none;
+      padding: 13px 22px; border-radius: 999px; font-size: 15px; font-weight: 700;
+      cursor: pointer; display: flex; align-items: center; gap: 10px;
+      box-shadow: 0 4px 16px rgba(255,255,255,0.12);
+    }
+    .google-btn:active { transform: scale(0.96); }
+
+    /* Top Bar */
     .top-bar {
       position: sticky; top: 0;
       background: rgba(10, 10, 12, 0.88);
@@ -35,31 +57,35 @@
     }
     header {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 16px 18px 8px; max-width: 600px; margin: 0 auto;
+      padding: 14px 16px 8px; max-width: 600px; margin: 0 auto;
     }
     .brand { display: flex; align-items: center; gap: 8px; }
-    header h1 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.4px; }
+    header h1 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.4px; }
     .sync-dot {
       width: 8px; height: 8px; border-radius: 50%; background: #636366;
-      display: inline-block;
     }
     .sync-dot.online { background: #30D158; box-shadow: 0 0 8px rgba(48,209,88,0.7); }
-    .sync-dot.syncing { background: #FFD60A; }
-    .header-actions { display: flex; gap: 7px; align-items: center; }
+    .header-actions { display: flex; gap: 6px; align-items: center; }
     .icon-btn {
       background: var(--surface); color: var(--text);
       border: 1px solid var(--card-border);
-      height: 33px; padding: 0 10px; border-radius: 999px;
-      font-size: 12.5px; font-weight: 600; cursor: pointer;
-      display: flex; align-items: center; justify-content: center; gap: 4px;
+      height: 32px; padding: 0 10px; border-radius: 999px;
+      font-size: 12px; font-weight: 600; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
     }
     .add-btn {
-      width: 33px; height: 33px; padding: 0; font-size: 21px; line-height: 1;
+      width: 32px; height: 32px; padding: 0; font-size: 20px; line-height: 1;
       background: #FFFFFF; color: #0A0A0C;
     }
+    .avatar-btn {
+      width: 32px; height: 32px; border-radius: 50%; overflow: hidden;
+      border: 1.5px solid rgba(255,255,255,0.2); padding: 0; cursor: pointer;
+      background: var(--surface);
+    }
+    .avatar-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     /* Progress Bar */
-    .progress-wrap { max-width: 600px; margin: 0 auto; padding: 4px 18px 10px; }
+    .progress-wrap { max-width: 600px; margin: 0 auto; padding: 4px 16px 10px; }
     .progress-meta {
       display: flex; justify-content: space-between;
       font-size: 12px; color: var(--muted); margin-bottom: 6px;
@@ -72,18 +98,17 @@
       border-radius: 999px; transition: width 0.35s ease;
     }
 
-    /* Category Filter Pills */
+    /* Category Pills */
     .cat-bar {
       display: flex; gap: 7px; overflow-x: auto;
-      padding: 2px 18px 12px; max-width: 600px; margin: 0 auto;
+      padding: 2px 16px 12px; max-width: 600px; margin: 0 auto;
       scrollbar-width: none;
     }
     .cat-bar::-webkit-scrollbar { display: none; }
     .cat-pill {
       flex-shrink: 0; background: var(--card); color: var(--muted);
       border: 1px solid var(--card-border); border-radius: 999px;
-      padding: 6px 13px; font-size: 12.5px; font-weight: 600;
-      cursor: pointer; transition: all 0.15s ease;
+      padding: 6px 13px; font-size: 12.5px; font-weight: 600; cursor: pointer;
     }
     .cat-pill.active { background: #FFFFFF; color: #0A0A0C; border-color: #FFFFFF; }
     .cat-pill.manage { border-style: dashed; color: #D1D1D6; }
@@ -116,10 +141,8 @@
       width: 36px; height: 36px; border-radius: 11px; border: none;
       font-size: 18px; font-weight: 700; color: #fff; cursor: pointer;
       display: flex; align-items: center; justify-content: center;
-      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
       flex-shrink: 0;
     }
-    .check-btn:active { transform: scale(0.86); }
 
     /* Grid View */
     .grid-wrap { overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
@@ -134,12 +157,8 @@
       grid-auto-flow: column; grid-auto-columns: 14px;
       gap: 4px; width: max-content;
     }
-    .tile {
-      width: 14px; height: 14px; border-radius: 4px; cursor: pointer;
-      transition: transform 0.12s ease;
-    }
+    .tile { width: 14px; height: 14px; border-radius: 4px; cursor: pointer; }
     .tile.today { outline: 1.5px solid rgba(255,255,255,0.85); outline-offset: -1px; }
-    .tile:active { transform: scale(0.82); }
 
     /* Calendar View */
     .cal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
@@ -155,8 +174,7 @@
     .cal-weekdays div { font-size: 10px; color: var(--muted); font-weight: 600; padding-bottom: 2px; }
     .cal-day {
       aspect-ratio: 1; border-radius: 9px; display: flex; align-items: center; justify-content: center;
-      font-size: 12px; font-weight: 600; cursor: pointer;
-      background: rgba(255,255,255,0.04); transition: transform 0.12s ease;
+      font-size: 12px; font-weight: 600; cursor: pointer; background: rgba(255,255,255,0.04);
     }
     .cal-day.empty { background: transparent; cursor: default; }
     .cal-day.future { opacity: 0.28; cursor: default; }
@@ -170,7 +188,7 @@
     .footer-actions { display: flex; gap: 12px; }
     .action-btn {
       background: transparent; border: none; color: #8E8E93;
-      font-size: 11.5px; font-weight: 600; cursor: pointer; padding: 2px 4px;
+      font-size: 12px; font-weight: 600; cursor: pointer; padding: 4px 6px;
     }
     .action-btn.del { color: #FF453A; opacity: 0.85; }
     .empty { text-align: center; color: var(--muted); padding: 70px 20px; line-height: 1.6; }
@@ -248,47 +266,66 @@
       border: 1px solid rgba(255,255,255,0.08);
     }
     .toast.show { opacity: 1; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <div class="top-bar">
-    <header>
-      <div class="brand">
-        <h1>HabitGrid</h1>
-        <span class="sync-dot" id="sync-dot" title="Local storage only"></span>
-      </div>
-      <div class="header-actions">
-        <button class="icon-btn" id="view-toggle" onclick="toggleViewMode()">📅 Cal</button>
-        <button class="icon-btn" onclick="openBackupModal()" title="Backup">⇅</button>
-        <button class="icon-btn add-btn" onclick="openModal()" aria-label="Add Habit">+</button>
-      </div>
-    </header>
-    <div class="progress-wrap">
-      <div class="progress-meta">
-        <span id="today-date-lbl">Today</span>
-        <span id="today-count-lbl"><b>0/0</b> done</span>
-      </div>
-      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
-    </div>
-    <div class="cat-bar" id="category-bar"></div>
+  <!-- Google Sign-In Screen -->
+  <div id="auth-screen" class="auth-screen hidden">
+    <div class="auth-logo">🔥</div>
+    <h1>HabitGrid</h1>
+    <p>Track daily habits privately with real-time cloud sync across all your devices.</p>
+    <button class="google-btn" id="google-login-btn">
+      <span>Continue with Google</span>
+    </button>
   </div>
 
-  <main id="habit-list"></main>
+  <!-- Main App Shell -->
+  <div id="app-shell">
+    <div class="top-bar">
+      <header>
+        <div class="brand">
+          <h1>HabitGrid</h1>
+          <span class="sync-dot" id="sync-dot"></span>
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn" id="view-toggle">📅 Cal</button>
+          <button class="icon-btn add-btn" id="open-add-btn" aria-label="Add Habit">+</button>
+          <button class="avatar-btn" id="open-profile-btn" title="Account & Backup">
+            <img id="user-avatar" src="" alt="User" />
+          </button>
+        </div>
+      </header>
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="today-date-lbl">Today</span>
+          <span id="today-count-lbl"><b>0/0</b> done</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      </div>
+      <div class="cat-bar" id="category-bar"></div>
+    </div>
+
+    <main id="habit-list"></main>
+  </div>
 
   <!-- Add / Edit Habit Modal -->
   <div class="modal-backdrop" id="modal">
     <div class="modal">
       <div class="modal-top">
-        <div class="modal-actions"><button class="cancel-btn" onclick="closeModal('modal')">Cancel</button></div>
+        <div class="modal-actions"><button class="cancel-btn" data-close="modal">Cancel</button></div>
         <h2 id="modal-title">New Habit</h2>
-        <div class="modal-actions"><button class="save-btn" onclick="saveHabitForm()">Save</button></div>
+        <div class="modal-actions"><button class="save-btn" id="save-habit-btn">Save</button></div>
       </div>
-      <input type="text" id="habit-name" placeholder="e.g., Morning Run" maxlength="40" />
+      <div>
+        <div class="picker-label">Habit Name</div>
+        <input type="text" id="habit-name" placeholder="e.g., Morning Run" maxlength="40" />
+      </div>
       <div>
         <div class="picker-label">Icon (emoji keyboard or quick pick)</div>
         <div class="emoji-input-row">
           <div class="emoji-preview" id="emoji-preview">🔥</div>
-          <input type="text" id="custom-emoji" placeholder="Tap to pick any emoji..." oninput="onCustomEmojiInput(this.value)" />
+          <input type="text" id="custom-emoji" placeholder="Tap to pick any emoji..." />
         </div>
         <div class="picker-row" id="icon-picker"></div>
       </div>
@@ -303,34 +340,34 @@
     </div>
   </div>
 
-  <!-- Manage Custom Categories Modal -->
+  <!-- Manage Categories Modal -->
   <div class="modal-backdrop" id="cat-modal">
     <div class="modal">
       <div class="modal-top">
         <h2>Manage Categories</h2>
-        <div class="modal-actions"><button class="cancel-btn" onclick="closeModal('cat-modal')">Done</button></div>
+        <div class="modal-actions"><button class="cancel-btn" data-close="cat-modal">Done</button></div>
       </div>
       <div class="add-cat-row">
         <input type="text" id="new-cat-name" placeholder="New category (e.g., Work)" maxlength="20" />
-        <button onclick="addCustomCategory()">Add</button>
+        <button id="add-cat-btn">Add</button>
       </div>
       <div class="cat-manage-list" id="cat-manage-list"></div>
     </div>
   </div>
 
-  <!-- Backup Modal -->
-  <div class="modal-backdrop" id="backup-modal">
+  <!-- Account & Backup Modal -->
+  <div class="modal-backdrop" id="profile-modal">
     <div class="modal">
       <div class="modal-top">
-        <h2>Backup & Cloud Sync</h2>
-        <div class="modal-actions"><button class="cancel-btn" onclick="closeModal('backup-modal')">Close</button></div>
+        <h2>Account & Backup</h2>
+        <div class="modal-actions"><button class="cancel-btn" data-close="profile-modal">Close</button></div>
       </div>
-      <p id="sync-status-text" style="margin:0; font-size:13px; color:var(--muted); line-height:1.5;">
-        Currently saving to this device only. Add your Firebase keys in index.html to enable real-time cloud sync.
-      </p>
-      <button class="sheet-btn" onclick="exportData()">⬇ Export Backup (JSON)</button>
-      <button class="sheet-btn" onclick="document.getElementById('import-file').click()">⬆ Import Backup (JSON)</button>
-      <input type="file" id="import-file" accept=".json" style="display:none" onchange="importData(event)" />
+      <p id="user-email-lbl" style="margin:0; font-size:13.5px; color:var(--text); font-weight:600;"></p>
+      <p id="sync-status-text" style="margin:0; font-size:12.5px; color:var(--muted); line-height:1.5;"></p>
+      <button class="sheet-btn" id="export-btn">⬇ Export Backup (JSON)</button>
+      <button class="sheet-btn" id="import-trigger-btn">⬆ Import Backup (JSON)</button>
+      <input type="file" id="import-file" accept=".json" style="display:none" />
+      <button class="sheet-btn danger hidden" id="logout-btn">Sign Out</button>
     </div>
   </div>
 
@@ -339,10 +376,10 @@
     <div class="modal">
       <div class="modal-top">
         <h2>Delete Habit?</h2>
-        <div class="modal-actions"><button class="cancel-btn" onclick="closeModal('delete-modal')">Cancel</button></div>
+        <div class="modal-actions"><button class="cancel-btn" data-close="delete-modal">Cancel</button></div>
       </div>
       <p id="delete-text" style="margin:0; font-size:14px; color:var(--muted);"></p>
-      <button class="sheet-btn danger" onclick="confirmDelete()">Delete Permanently</button>
+      <button class="sheet-btn danger" id="confirm-delete-btn">Delete Permanently</button>
     </div>
   </div>
 
@@ -350,17 +387,17 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     // 🔥 PASTE YOUR FIREBASE CONFIG VALUES HERE:
     const firebaseConfig = {
- apiKey: "AIzaSyB3nVqmeWA4n1uOv5eOajw7TI2Ff5T6kIE",
-  authDomain: "habitgrid-mathi.firebaseapp.com",
-  projectId: "habitgrid-mathi",
-  storageBucket: "habitgrid-mathi.firebasestorage.app",
-  messagingSenderId: "1042269799939",
-  appId: "1:1042269799939:web:6ca0874a6b3490dde8f036",
-  measurementId: "G-Q5JQDYT9PW"
+      apiKey: "PASTE_YOUR_API_KEY",
+      authDomain: "PASTE_YOUR_AUTH_DOMAIN",
+      projectId: "PASTE_YOUR_PROJECT_ID",
+      storageBucket: "PASTE_YOUR_STORAGE_BUCKET",
+      messagingSenderId: "PASTE_YOUR_SENDER_ID",
+      appId: "PASTE_YOUR_APP_ID"
     };
 
     const SAVE_KEY = "HabitGrid_PWA_V1";
@@ -384,84 +421,28 @@
     let pendingDeleteId = null;
     let habits = [];
 
-    // Firebase state
-    let db = null;
-    let syncDocRef = null;
-    let isRemoteUpdate = false;
+    let auth = null, db = null, syncDocRef = null, unsubSnap = null, isRemoteUpdate = false;
 
-    function setSyncUI(state, text) {
-      const dot = document.getElementById("sync-dot");
-      const msg = document.getElementById("sync-status-text");
-      dot.className = "sync-dot" + (state === "online" ? " online" : state === "syncing" ? " syncing" : "");
-      dot.title = text;
-      if (msg) msg.textContent = text;
-    }
-
-    function initFirebase() {
-      if (!firebaseConfig.apiKey || firebaseConfig.apiKey.startsWith("PASTE_")) {
-        setSyncUI("offline", "Saving locally only. Paste your Firebase config in index.html for real-time cloud sync.");
-        return;
-      }
-      try {
-        const app = initializeApp(firebaseConfig);
-        db = getFirestore(app);
-        syncDocRef = doc(db, "habitgrid_data", "main");
-        setSyncUI("syncing", "Connecting to Firebase Cloud...");
-
-        onSnapshot(syncDocRef, (snap) => {
-          if (snap.exists()) {
-            const data = snap.data();
-            isRemoteUpdate = true;
-            if (Array.isArray(data.habits)) {
-              habits = data.habits.map(h => ({ ...h, category: h.category || "Personal" }));
-              localStorage.setItem(SAVE_KEY, JSON.stringify(habits));
-            }
-            if (Array.isArray(data.categories) && data.categories.length > 0) {
-              categories = data.categories;
-              localStorage.setItem(CAT_KEY, JSON.stringify(categories));
-              if (activeCategory !== "All" && !categories.includes(activeCategory)) activeCategory = "All";
-            }
-            renderCategoryBar();
-            render();
-            isRemoteUpdate = false;
-            setSyncUI("online", "Connected to Firebase Cloud — Real-time sync is active.");
-          } else {
-            // First time: upload current local data to cloud
-            pushToCloud();
-          }
-        }, () => {
-          setSyncUI("offline", "Cloud sync paused (offline or check Firebase rules). Saving locally.");
-        });
-      } catch (e) {
-        setSyncUI("offline", "Firebase init error. Saving locally only.");
-      }
-    }
-
-    async function pushToCloud() {
-      if (!syncDocRef || isRemoteUpdate) return;
-      try {
-        setSyncUI("syncing", "Syncing to cloud...");
-        await setDoc(syncDocRef, { habits, categories, updatedAt: Date.now() });
-        setSyncUI("online", "Connected to Firebase Cloud — Real-time sync is active.");
-      } catch {
-        setSyncUI("offline", "Could not sync to cloud. Saved locally.");
-      }
-    }
+    const $ = id => document.getElementById(id);
 
     function dateKey(date) {
       return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
     }
 
     function showToast(msg) {
-      const el = document.getElementById("toast");
+      const el = $("toast");
       el.textContent = msg;
       el.classList.add("show");
       setTimeout(() => el.classList.remove("show"), 2000);
     }
 
+    function hexToRgba(hex, alpha) {
+      const r = parseInt(hex.slice(1, 3), 16), g = parseInt(hex.slice(3, 5), 16), b = parseInt(hex.slice(5, 7), 16);
+      return `rgba(${r},${g},${b},${alpha})`;
+    }
+
     function getPastDates() {
-      const dates = [];
-      const today = new Date();
+      const dates = [], today = new Date();
       today.setHours(0, 0, 0, 0);
       for (let i = TOTAL_DAYS - 1; i >= 0; i--) {
         const dt = new Date(today);
@@ -473,14 +454,10 @@
 
     function getStreak(completed) {
       const set = new Set(completed);
-      let streak = 0;
-      const check = new Date();
+      let streak = 0, check = new Date();
       check.setHours(0, 0, 0, 0);
       if (!set.has(dateKey(check))) check.setDate(check.getDate() - 1);
-      while (set.has(dateKey(check))) {
-        streak++;
-        check.setDate(check.getDate() - 1);
-      }
+      while (set.has(dateKey(check))) { streak++; check.setDate(check.getDate() - 1); }
       return streak;
     }
 
@@ -490,15 +467,13 @@
       let best = 1, curr = 1;
       for (let i = 1; i < sorted.length; i++) {
         const diff = Math.round((new Date(sorted[i] + "T00:00:00") - new Date(sorted[i - 1] + "T00:00:00")) / 86400000);
-        if (diff === 1) { curr++; best = Math.max(best, curr); }
-        else curr = 1;
+        if (diff === 1) { curr++; best = Math.max(best, curr); } else curr = 1;
       }
       return best;
     }
 
     function get30DayRate(completed) {
-      const set = new Set(completed);
-      const today = new Date();
+      const set = new Set(completed), today = new Date();
       today.setHours(0, 0, 0, 0);
       let done = 0;
       for (let i = 0; i < 30; i++) {
@@ -510,343 +485,372 @@
     }
 
     function loadLocal() {
-      const rawCats = localStorage.getItem(CAT_KEY);
-      if (rawCats) {
-        try {
-          const parsed = JSON.parse(rawCats);
-          if (Array.isArray(parsed) && parsed.length) categories = parsed;
-        } catch {}
-      }
-      const raw = localStorage.getItem(SAVE_KEY);
-      if (raw) {
-        habits = JSON.parse(raw).map(h => ({ ...h, category: h.category || "Personal" }));
-      } else {
-        habits = [
-          { id: Date.now() + 1, name: "Morning Run", category: "Fitness", icon: "🏃", color: "#30D158", completed: [dateKey(new Date())] },
-          { id: Date.now() + 2, name: "Read 20 Mins", category: "Learning", icon: "📖", color: "#0A84FF", completed: [] },
-          { id: Date.now() + 3, name: "Drink Water", category: "Health", icon: "💧", color: "#64D2FF", completed: [] }
-        ];
-        localStorage.setItem(SAVE_KEY, JSON.stringify(habits));
-      }
+      try {
+        const rc = localStorage.getItem(CAT_KEY);
+        if (rc) { const p = JSON.parse(rc); if (Array.isArray(p) && p.length) categories = p; }
+        const rh = localStorage.getItem(SAVE_KEY);
+        if (rh) habits = JSON.parse(rh).map(h => ({ ...h, category: h.category || "Personal" }));
+      } catch {}
     }
 
     function saveAll() {
       localStorage.setItem(SAVE_KEY, JSON.stringify(habits));
       localStorage.setItem(CAT_KEY, JSON.stringify(categories));
-      pushToCloud();
-    }
-
-    function hexToRgba(hex, alpha) {
-      const r = parseInt(hex.slice(1, 3), 16);
-      const g = parseInt(hex.slice(3, 5), 16);
-      const b = parseInt(hex.slice(5, 7), 16);
-      return `rgba(${r},${g},${b},${alpha})`;
+      if (syncDocRef && !isRemoteUpdate) {
+        setDoc(syncDocRef, { habits, categories, updatedAt: Date.now() }).catch(() => {});
+      }
     }
 
     function renderCategoryBar() {
-      const bar = document.getElementById("category-bar");
-      bar.innerHTML = ["All", ...categories].map(cat =>
-        `<button class="cat-pill ${cat === activeCategory ? 'active' : ''}" onclick="setCategoryFilter('${cat.replace(/'/g, "\\'")}')">${cat}</button>`
-      ).join("") + `<button class="cat-pill manage" onclick="openCatModal()">+ Cat</button>`;
+      const bar = $("category-bar");
+      bar.innerHTML = "";
+      ["All", ...categories].forEach(cat => {
+        const btn = document.createElement("button");
+        btn.className = "cat-pill" + (cat === activeCategory ? " active" : "");
+        btn.textContent = cat;
+        btn.onclick = () => { activeCategory = cat; renderCategoryBar(); render(); };
+        bar.appendChild(btn);
+      });
+      const addBtn = document.createElement("button");
+      addBtn.className = "cat-pill manage";
+      addBtn.textContent = "+ Cat";
+      addBtn.onclick = openCatModal;
+      bar.appendChild(addBtn);
     }
 
     function updateProgress() {
       const todayKey = dateKey(new Date());
-      document.getElementById("today-date-lbl").textContent =
-        new Date().toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+      $("today-date-lbl").textContent = new Date().toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
       const total = habits.length;
       const done = habits.filter(h => h.completed.includes(todayKey)).length;
-      document.getElementById("today-count-lbl").innerHTML = `<b>${done}/${total}</b> done today`;
-      document.getElementById("progress-fill").style.width = `${total ? Math.round((done / total) * 100) : 0}%`;
-    }
-
-    function buildGridHTML(h, todayKey) {
-      const dates = getPastDates();
-      const cols = Math.ceil(dates.length / 5);
-      let lastMonth = -1;
-      const monthCells = [];
-      for (let c = 0; c < cols; c++) {
-        const dt = dates[c * 5];
-        if (dt && dt.getMonth() !== lastMonth) {
-          lastMonth = dt.getMonth();
-          monthCells.push(`<div class="month-lbl">${MONTHS[lastMonth]}</div>`);
-        } else {
-          monthCells.push(`<div></div>`);
-        }
-      }
-      const tiles = dates.map(dt => {
-        const dk = dateKey(dt);
-        const done = h.completed.includes(dk);
-        const isToday = dk === todayKey;
-        const bg = done ? h.color : hexToRgba(h.color, 0.14);
-        const glow = done ? `box-shadow: 0 0 6px ${hexToRgba(h.color, 0.45)};` : "";
-        return `<div class="tile ${isToday ? 'today' : ''}" style="background:${bg};${glow}" title="${dk}" onclick="toggleDate(${h.id}, '${dk}')"></div>`;
-      }).join("");
-      return `<div class="grid-wrap"><div class="month-row">${monthCells.join("")}</div><div class="grid">${tiles}</div></div>`;
-    }
-
-    function buildCalendarHTML(h, todayKey) {
-      const firstDay = new Date(calYear, calMonth, 1).getDay();
-      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-      const cells = [];
-      for (let i = 0; i < firstDay; i++) cells.push(`<div class="cal-day empty"></div>`);
-      for (let d = 1; d <= daysInMonth; d++) {
-        const dt = new Date(calYear, calMonth, d);
-        const dk = dateKey(dt);
-        const done = h.completed.includes(dk);
-        const isToday = dk === todayKey;
-        const isFuture = dt > today;
-        const bg = done ? h.color : "rgba(255,255,255,0.04)";
-        const color = done ? "#0A0A0C" : "#D1D1D6";
-        const glow = done ? `box-shadow: 0 0 8px ${hexToRgba(h.color, 0.4)};` : "";
-        const click = isFuture ? "" : `onclick="toggleDate(${h.id}, '${dk}')"`;
-        cells.push(`<div class="cal-day ${isToday ? 'today' : ''} ${isFuture ? 'future' : ''}" style="background:${bg};color:${color};${glow}" ${click}>${d}</div>`);
-      }
-      return `
-        <div>
-          <div class="cal-head">
-            <span class="cal-title">${MONTHS[calMonth]} ${calYear}</span>
-            <div class="cal-nav">
-              <button onclick="shiftMonth(-1)">‹</button>
-              <button onclick="shiftMonth(1)">›</button>
-            </div>
-          </div>
-          <div class="cal-weekdays">${WEEKDAYS.map(w => `<div>${w}</div>`).join("")}</div>
-          <div class="cal-days">${cells.join("")}</div>
-        </div>
-      `;
+      $("today-count-lbl").innerHTML = `<b>${done}/${total}</b> done today`;
+      $("progress-fill").style.width = `${total ? Math.round((done / total) * 100) : 0}%`;
     }
 
     function render() {
       updateProgress();
-      const list = document.getElementById("habit-list");
+      const list = $("habit-list");
+      list.innerHTML = "";
       const filtered = activeCategory === "All"
         ? habits
         : habits.filter(h => (h.category || "Personal") === activeCategory);
+
       if (!filtered.length) {
         list.innerHTML = `<div class="empty">No habits here yet.<br>Tap <b>+</b> to create your first habit.</div>`;
         return;
       }
+
       const todayKey = dateKey(new Date());
-      list.innerHTML = filtered.map(h => {
+      filtered.forEach(h => {
+        const card = document.createElement("div");
+        card.className = "card";
         const doneToday = h.completed.includes(todayKey);
-        const streak = getStreak(h.completed);
-        const best = getBestStreak(h.completed);
-        const rate = get30DayRate(h.completed);
-        const bodyHTML = viewMode === "grid" ? buildGridHTML(h, todayKey) : buildCalendarHTML(h, todayKey);
         const btnStyle = doneToday
-          ? `background:${h.color}; box-shadow: 0 0 12px ${hexToRgba(h.color, 0.55)}; color:#0A0A0C;`
-          : `background:#2C2C2E; color:#fff;`;
-        return `
-          <div class="card">
-            <div class="card-header">
-              <div class="icon-box" style="background:${hexToRgba(h.color, 0.18)}">${h.icon}</div>
-              <div class="habit-info">
-                <p class="habit-name">${h.name}</p>
-                <div class="habit-meta">
-                  <span class="meta-chip">🔥 ${streak}d</span>
-                  <span class="meta-chip">Best ${best}d</span>
-                  <span class="meta-chip cat">${h.category || "Personal"}</span>
-                </div>
+          ? `background:${h.color};box-shadow:0 0 12px ${hexToRgba(h.color,0.55)};color:#0A0A0C;`
+          : `background:#2C2C2E;color:#fff;`;
+
+        card.innerHTML = `
+          <div class="card-header">
+            <div class="icon-box" style="background:${hexToRgba(h.color, 0.18)}">${h.icon}</div>
+            <div class="habit-info">
+              <p class="habit-name">${escapeHtml(h.name)}</p>
+              <div class="habit-meta">
+                <span class="meta-chip">🔥 ${getStreak(h.completed)}d</span>
+                <span class="meta-chip">Best ${getBestStreak(h.completed)}d</span>
+                <span class="meta-chip cat">${escapeHtml(h.category || "Personal")}</span>
               </div>
-              <button class="check-btn" style="${btnStyle}" onclick="toggleDate(${h.id}, '${todayKey}')">${doneToday ? "✓" : "+"}</button>
             </div>
-            ${bodyHTML}
-            <div class="card-footer">
-              <span>Last 30 days: <b style="color:var(--text)">${rate}%</b></span>
-              <div class="footer-actions">
-                <button class="action-btn" onclick="openEditModal(${h.id})">Edit</button>
-                <button class="action-btn del" onclick="askDelete(${h.id})">Delete</button>
-              </div>
+            <button class="check-btn" data-toggle="${h.id}" style="${btnStyle}">${doneToday ? "✓" : "+"}</button>
+          </div>
+          <div class="body-slot"></div>
+          <div class="card-footer">
+            <span>Last 30 days: <b style="color:var(--text)">${get30DayRate(h.completed)}%</b></span>
+            <div class="footer-actions">
+              <button class="action-btn" data-edit="${h.id}">Edit</button>
+              <button class="action-btn del" data-del="${h.id}">Delete</button>
             </div>
           </div>
         `;
-      }).join("");
+
+        card.querySelector("[data-toggle]").onclick = () => toggleDate(h.id, todayKey);
+        card.querySelector("[data-edit]").onclick = () => openEditModal(h.id);
+        card.querySelector("[data-del]").onclick = () => askDelete(h.id);
+
+        const slot = card.querySelector(".body-slot");
+        if (viewMode === "grid") {
+          const dates = getPastDates(), cols = Math.ceil(dates.length / 5);
+          let lastMonth = -1, monthHtml = "";
+          for (let c = 0; c < cols; c++) {
+            const dt = dates[c * 5];
+            if (dt && dt.getMonth() !== lastMonth) {
+              lastMonth = dt.getMonth();
+              monthHtml += `<div class="month-lbl">${MONTHS[lastMonth]}</div>`;
+            } else monthHtml += `<div></div>`;
+          }
+          const wrap = document.createElement("div");
+          wrap.className = "grid-wrap";
+          wrap.innerHTML = `<div class="month-row">${monthHtml}</div><div class="grid"></div>`;
+          const grid = wrap.querySelector(".grid");
+          dates.forEach(dt => {
+            const dk = dateKey(dt), done = h.completed.includes(dk);
+            const tile = document.createElement("div");
+            tile.className = "tile" + (dk === todayKey ? " today" : "");
+            tile.style.background = done ? h.color : hexToRgba(h.color, 0.14);
+            if (done) tile.style.boxShadow = `0 0 6px ${hexToRgba(h.color, 0.45)}`;
+            tile.onclick = () => toggleDate(h.id, dk);
+            grid.appendChild(tile);
+          });
+          slot.appendChild(wrap);
+        } else {
+          const firstDay = new Date(calYear, calMonth, 1).getDay();
+          const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+          const today = new Date(); today.setHours(0, 0, 0, 0);
+          slot.innerHTML = `
+            <div class="cal-head">
+              <span class="cal-title">${MONTHS[calMonth]} ${calYear}</span>
+              <div class="cal-nav"><button data-prev>‹</button><button data-next>›</button></div>
+            </div>
+            <div class="cal-weekdays">${WEEKDAYS.map(w => `<div>${w}</div>`).join("")}</div>
+            <div class="cal-days"></div>
+          `;
+          slot.querySelector("[data-prev]").onclick = () => { calMonth--; if (calMonth < 0) { calMonth = 11; calYear--; } render(); };
+          slot.querySelector("[data-next]").onclick = () => { calMonth++; if (calMonth > 11) { calMonth = 0; calYear++; } render(); };
+          const daysEl = slot.querySelector(".cal-days");
+          for (let i = 0; i < firstDay; i++) daysEl.appendChild(Object.assign(document.createElement("div"), { className: "cal-day empty" }));
+          for (let d = 1; d <= daysInMonth; d++) {
+            const dt = new Date(calYear, calMonth, d), dk = dateKey(dt);
+            const done = h.completed.includes(dk), isFuture = dt > today;
+            const el = document.createElement("div");
+            el.className = "cal-day" + (dk === todayKey ? " today" : "") + (isFuture ? " future" : "");
+            el.textContent = d;
+            el.style.background = done ? h.color : "rgba(255,255,255,0.04)";
+            el.style.color = done ? "#0A0A0C" : "#D1D1D6";
+            if (!isFuture) el.onclick = () => toggleDate(h.id, dk);
+            daysEl.appendChild(el);
+          }
+        }
+        list.appendChild(card);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[s]));
+    }
+
+    function toggleDate(id, key) {
+      const h = habits.find(x => String(x.id) === String(id));
+      if (!h) return;
+      const i = h.completed.indexOf(key);
+      if (i >= 0) h.completed.splice(i, 1); else h.completed.push(key);
+      saveAll(); render();
     }
 
     function initPickers() {
-      document.getElementById("emoji-preview").textContent = selectedIcon;
-      document.getElementById("modal-cat-picker").innerHTML = categories.map(cat =>
-        `<div class="cat-opt ${cat === selectedCategory ? 'selected' : ''}" onclick="selectCategory('${cat.replace(/'/g, "\\'")}')">${cat}</div>`
-      ).join("");
-      document.getElementById("icon-picker").innerHTML = QUICK_ICONS.map(ic =>
-        `<div class="icon-opt ${ic === selectedIcon ? 'selected' : ''}" onclick="selectIcon('${ic}')">${ic}</div>`
-      ).join("");
-      document.getElementById("color-picker").innerHTML = COLORS.map(c =>
-        `<div class="color-opt ${c === selectedColor ? 'selected' : ''}" style="background:${c}" onclick="selectColor('${c}')"></div>`
-      ).join("");
+      $("emoji-preview").textContent = selectedIcon;
+      const catEl = $("modal-cat-picker"); catEl.innerHTML = "";
+      categories.forEach(cat => {
+        const d = document.createElement("div");
+        d.className = "cat-opt" + (cat === selectedCategory ? " selected" : "");
+        d.textContent = cat;
+        d.onclick = () => { selectedCategory = cat; initPickers(); };
+        catEl.appendChild(d);
+      });
+      const iconEl = $("icon-picker"); iconEl.innerHTML = "";
+      QUICK_ICONS.forEach(ic => {
+        const d = document.createElement("div");
+        d.className = "icon-opt" + (ic === selectedIcon ? " selected" : "");
+        d.textContent = ic;
+        d.onclick = () => { selectedIcon = ic; $("custom-emoji").value = ic; initPickers(); };
+        iconEl.appendChild(d);
+      });
+      const colEl = $("color-picker"); colEl.innerHTML = "";
+      COLORS.forEach(c => {
+        const d = document.createElement("div");
+        d.className = "color-opt" + (c === selectedColor ? " selected" : "");
+        d.style.background = c;
+        d.onclick = () => { selectedColor = c; initPickers(); };
+        colEl.appendChild(d);
+      });
     }
 
-    function renderCatManageList() {
-      document.getElementById("cat-manage-list").innerHTML = categories.map(cat => `
-        <div class="cat-manage-item">
-          <span>${cat}</span>
-          ${categories.length > 1 ? `<button class="action-btn del" onclick="deleteCategory('${cat.replace(/'/g, "\\'")}')">Remove</button>` : ""}
-        </div>
-      `).join("");
-    }
-
-    // Expose functions globally for inline onclick handlers
-    window.toggleViewMode = () => {
-      viewMode = viewMode === "grid" ? "calendar" : "grid";
-      document.getElementById("view-toggle").textContent = viewMode === "grid" ? "📅 Cal" : "▦ Grid";
-      render();
-    };
-    window.shiftMonth = (delta) => {
-      calMonth += delta;
-      if (calMonth < 0) { calMonth = 11; calYear--; }
-      if (calMonth > 11) { calMonth = 0; calYear++; }
-      render();
-    };
-    window.setCategoryFilter = (cat) => { activeCategory = cat; renderCategoryBar(); render(); };
-    window.toggleDate = (habitId, key) => {
-      const h = habits.find(item => item.id === habitId);
-      if (!h) return;
-      const idx = h.completed.indexOf(key);
-      if (idx >= 0) h.completed.splice(idx, 1);
-      else h.completed.push(key);
-      saveAll();
-      render();
-    };
-    window.onCustomEmojiInput = (val) => {
-      const trimmed = val.trim();
-      if (!trimmed) return;
-      const chars = [...trimmed];
-      selectedIcon = chars[chars.length - 1];
-      document.getElementById("custom-emoji").value = selectedIcon;
-      initPickers();
-    };
-    window.selectCategory = (cat) => { selectedCategory = cat; initPickers(); };
-    window.selectIcon = (ic) => { selectedIcon = ic; document.getElementById("custom-emoji").value = ic; initPickers(); };
-    window.selectColor = (c) => { selectedColor = c; initPickers(); };
-    window.openModal = () => {
+    function openAddModal() {
       editingHabitId = null;
-      document.getElementById("modal-title").textContent = "New Habit";
-      document.getElementById("habit-name").value = "";
+      $("modal-title").textContent = "New Habit";
+      $("habit-name").value = "";
       selectedIcon = QUICK_ICONS[0];
       selectedColor = COLORS[0];
       selectedCategory = (activeCategory !== "All" && categories.includes(activeCategory)) ? activeCategory : categories[0];
-      document.getElementById("custom-emoji").value = selectedIcon;
+      $("custom-emoji").value = selectedIcon;
       initPickers();
-      document.getElementById("modal").classList.add("open");
-    };
-    window.openEditModal = (id) => {
-      const h = habits.find(x => x.id === id);
+      $("modal").classList.add("open");
+    }
+
+    function openEditModal(id) {
+      const h = habits.find(x => String(x.id) === String(id));
       if (!h) return;
-      editingHabitId = id;
-      document.getElementById("modal-title").textContent = "Edit Habit";
-      document.getElementById("habit-name").value = h.name;
+      editingHabitId = h.id;
+      $("modal-title").textContent = "Edit Habit";
+      $("habit-name").value = h.name || "";
       selectedIcon = h.icon || QUICK_ICONS[0];
       selectedColor = h.color || COLORS[0];
       selectedCategory = categories.includes(h.category) ? h.category : categories[0];
-      document.getElementById("custom-emoji").value = selectedIcon;
+      $("custom-emoji").value = selectedIcon;
       initPickers();
-      document.getElementById("modal").classList.add("open");
-    };
-    window.saveHabitForm = () => {
-      const name = document.getElementById("habit-name").value.trim();
-      if (!name) return;
+      $("modal").classList.add("open");
+      setTimeout(() => $("habit-name").focus(), 100);
+    }
+
+    function saveHabitForm() {
+      const name = $("habit-name").value.trim();
+      if (!name) { showToast("Enter a habit name"); return; }
       if (editingHabitId !== null) {
-        const h = habits.find(x => x.id === editingHabitId);
-        if (h) { h.name = name; h.icon = selectedIcon; h.category = selectedCategory; h.color = selectedColor; }
+        const h = habits.find(x => String(x.id) === String(editingHabitId));
+        if (h) {
+          h.name = name; h.icon = selectedIcon;
+          h.category = selectedCategory; h.color = selectedColor;
+        }
         showToast("Habit updated");
       } else {
         habits.push({ id: Date.now(), name, category: selectedCategory, icon: selectedIcon, color: selectedColor, completed: [] });
         showToast("Habit added");
       }
-      saveAll();
-      window.closeModal("modal");
-      render();
+      saveAll(); $("modal").classList.remove("open"); render();
+    }
+
+    function openCatModal() {
+      $("new-cat-name").value = "";
+      renderCatManage();
+      $("cat-modal").classList.add("open");
+    }
+
+    function renderCatManage() {
+      const el = $("cat-manage-list"); el.innerHTML = "";
+      categories.forEach(cat => {
+        const row = document.createElement("div");
+        row.className = "cat-manage-item";
+        row.innerHTML = `<span>${escapeHtml(cat)}</span>`;
+        if (categories.length > 1) {
+          const btn = document.createElement("button");
+          btn.className = "action-btn del"; btn.textContent = "Remove";
+          btn.onclick = () => {
+            categories = categories.filter(c => c !== cat);
+            habits.forEach(h => { if (h.category === cat) h.category = categories[0]; });
+            if (activeCategory === cat) activeCategory = "All";
+            saveAll(); renderCatManage(); renderCategoryBar(); render();
+          };
+          row.appendChild(btn);
+        }
+        el.appendChild(row);
+      });
+    }
+
+    function askDelete(id) {
+      const h = habits.find(x => String(x.id) === String(id));
+      if (!h) return;
+      pendingDeleteId = h.id;
+      $("delete-text").textContent = `"${h.name}" and its history will be removed.`;
+      $("delete-modal").classList.add("open");
+    }
+
+    // Static listeners
+    $("view-toggle").onclick = () => { viewMode = viewMode === "grid" ? "calendar" : "grid"; $("view-toggle").textContent = viewMode === "grid" ? "📅 Cal" : "▦ Grid"; render(); };
+    $("open-add-btn").onclick = openAddModal;
+    $("open-profile-btn").onclick = () => $("profile-modal").classList.add("open");
+    $("save-habit-btn").onclick = saveHabitForm;
+    $("custom-emoji").oninput = e => {
+      const t = e.target.value.trim(); if (!t) return;
+      selectedIcon = [...t].pop(); e.target.value = selectedIcon; initPickers();
     };
-    window.openCatModal = () => {
-      document.getElementById("new-cat-name").value = "";
-      renderCatManageList();
-      document.getElementById("cat-modal").classList.add("open");
+    $("add-cat-btn").onclick = () => {
+      const name = $("new-cat-name").value.trim(); if (!name) return;
+      if (categories.some(c => c.toLowerCase() === name.toLowerCase())) { showToast("Already exists"); return; }
+      categories.push(name); $("new-cat-name").value = "";
+      saveAll(); renderCatManage(); renderCategoryBar(); showToast("Category added");
     };
-    window.addCustomCategory = () => {
-      const name = document.getElementById("new-cat-name").value.trim();
-      if (!name) return;
-      if (categories.some(c => c.toLowerCase() === name.toLowerCase())) {
-        showToast("Category already exists");
+    $("confirm-delete-btn").onclick = () => {
+      habits = habits.filter(h => String(h.id) !== String(pendingDeleteId));
+      pendingDeleteId = null; saveAll(); $("delete-modal").classList.remove("open"); render(); showToast("Habit deleted");
+    };
+    $("export-btn").onclick = () => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify({ habits, categories }, null, 2)], { type: "application/json" }));
+      a.download = `habitgrid-backup-${dateKey(new Date())}.json`; a.click(); showToast("Backup downloaded");
+    };
+    $("import-trigger-btn").onclick = () => $("import-file").click();
+    $("import-file").onchange = e => {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        try {
+          const p = JSON.parse(ev.target.result);
+          if (Array.isArray(p)) habits = p;
+          else if (p && Array.isArray(p.habits)) { habits = p.habits; if (Array.isArray(p.categories) && p.categories.length) categories = p.categories; }
+          saveAll(); $("profile-modal").classList.remove("open"); renderCategoryBar(); render(); showToast("Backup restored");
+        } catch { showToast("Invalid file"); }
+      };
+      r.readAsText(f);
+    };
+    document.querySelectorAll("[data-close]").forEach(btn => btn.onclick = () => $(btn.dataset.close).classList.remove("open"));
+
+    // Firebase Auth + Firestore Init
+    function initApp() {
+      loadLocal();
+      const configured = firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith("PASTE_");
+      if (!configured) {
+        $("user-email-lbl").textContent = "Local Mode";
+        $("sync-status-text").textContent = "Paste your Firebase keys in index.html to enable Google Sign-In & cloud sync.";
+        renderCategoryBar(); render();
         return;
       }
-      categories.push(name);
-      document.getElementById("new-cat-name").value = "";
-      saveAll();
-      renderCatManageList();
-      renderCategoryBar();
-      showToast("Category added");
-    };
-    window.deleteCategory = (cat) => {
-      if (categories.length <= 1) return;
-      categories = categories.filter(c => c !== cat);
-      const fallback = categories[0];
-      habits.forEach(h => { if (h.category === cat) h.category = fallback; });
-      if (activeCategory === cat) activeCategory = "All";
-      saveAll();
-      renderCatManageList();
-      renderCategoryBar();
-      render();
-      showToast("Category removed");
-    };
-    window.openBackupModal = () => document.getElementById("backup-modal").classList.add("open");
-    window.closeModal = (id) => document.getElementById(id).classList.remove("open");
-    window.askDelete = (id) => {
-      const h = habits.find(x => x.id === id);
-      if (!h) return;
-      pendingDeleteId = id;
-      document.getElementById("delete-text").textContent = `"${h.name}" and its history will be removed.`;
-      document.getElementById("delete-modal").classList.add("open");
-    };
-    window.confirmDelete = () => {
-      habits = habits.filter(h => h.id !== pendingDeleteId);
-      pendingDeleteId = null;
-      saveAll();
-      window.closeModal("delete-modal");
-      render();
-      showToast("Habit deleted");
-    };
-    window.exportData = () => {
-      const blob = new Blob([JSON.stringify({ habits, categories }, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `habitgrid-backup-${dateKey(new Date())}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast("Backup downloaded");
-    };
-    window.importData = (event) => {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = e => {
-        try {
-          const parsed = JSON.parse(e.target.result);
-          if (Array.isArray(parsed)) {
-            habits = parsed;
-          } else if (parsed && Array.isArray(parsed.habits)) {
-            habits = parsed.habits;
-            if (Array.isArray(parsed.categories) && parsed.categories.length) categories = parsed.categories;
-          } else throw new Error();
-          saveAll();
-          window.closeModal("backup-modal");
-          renderCategoryBar();
-          render();
-          showToast("Backup restored");
-        } catch {
-          showToast("Invalid backup file");
-        }
-      };
-      reader.readAsText(file);
-    };
 
-    loadLocal();
-    renderCategoryBar();
-    render();
-    initFirebase();
+      const app = initializeApp(firebaseConfig);
+      auth = getAuth(app);
+      db = getFirestore(app);
+      const provider = new GoogleAuthProvider();
+
+      $("google-login-btn").onclick = () => signInWithPopup(auth, provider).catch(e => showToast("Login cancelled"));
+      $("logout-btn").onclick = () => signOut(auth).then(() => { $("profile-modal").classList.remove("open"); });
+
+      onAuthStateChanged(auth, user => {
+        if (unsubSnap) { unsubSnap(); unsubSnap = null; }
+        if (!user) {
+          $("app-shell").classList.add("hidden");
+          $("auth-screen").classList.remove("hidden");
+          $("logout-btn").classList.add("hidden");
+          return;
+        }
+        $("auth-screen").classList.add("hidden");
+        $("app-shell").classList.remove("hidden");
+        $("logout-btn").classList.remove("hidden");
+        $("user-email-lbl").textContent = user.email;
+        $("user-avatar").src = user.photoURL || "";
+        $("sync-dot").classList.add("online");
+        $("sync-status-text").textContent = "Private Google Cloud sync is active.";
+
+        syncDocRef = doc(db, "users", user.uid);
+        unsubSnap = onSnapshot(syncDocRef, snap => {
+          if (snap.exists()) {
+            const d = snap.data(); isRemoteUpdate = true;
+            if (Array.isArray(d.habits)) habits = d.habits.map(h => ({ ...h, category: h.category || "Personal" }));
+            if (Array.isArray(d.categories) && d.categories.length) categories = d.categories;
+            localStorage.setItem(SAVE_KEY, JSON.stringify(habits));
+            localStorage.setItem(CAT_KEY, JSON.stringify(categories));
+            renderCategoryBar(); render(); isRemoteUpdate = false;
+          } else {
+            // Seed first-time user with current local habits or defaults
+            if (!habits.length) {
+              habits = [
+                { id: Date.now() + 1, name: "Morning Run", category: "Fitness", icon: "🏃", color: "#30D158", completed: [dateKey(new Date())] },
+                { id: Date.now() + 2, name: "Read 20 Mins", category: "Learning", icon: "📖", color: "#0A84FF", completed: [] }
+              ];
+            }
+            saveAll(); renderCategoryBar(); render();
+          }
+        });
+      });
+    }
+
+    initApp();
   </script>
 </body>
 </html>
